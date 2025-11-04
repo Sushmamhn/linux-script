@@ -1,0 +1,180 @@
+#!/bin/bash
+
+export SLEEP_TIME="5"
+
+# Install wget, unzip, and other tools
+sudo yum install -y wget unzip curl git gnupg2 gcc-c++ make
+sleep ${SLEEP_TIME}
+
+sudo yum groupinstall "Development Tools" -y
+sudo yum install gtk3 gtk3-devel libXScrnSaver -y
+export SLEEP_TIME="5"
+
+# Install idea
+wget https://download.jetbrains.com/idea/ideaIU-2025.1.tar.gz
+tar xvzf ideaIU-2025.1.tar.gz
+export SLEEP_TIME="5"
+
+# Install pycharm
+wget https://download.jetbrains.com/python/pycharm-2025.1.tar.gz
+tar xvzf pycharm-2025.1.tar.gz
+export SLEEP_TIME="5"
+
+# Install vs-code
+sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null
+yum check-update
+sudo yum install code
+export SLEEP_TIME="5"
+
+# Install terraform
+wget "https://releases.hashicorp.com/terraform/1.11.2/terraform_1.11.2_linux_amd64.zip"
+unzip terraform_1.11.2_linux_amd64.zip
+sudo mv terraform /usr/local/bin/
+sleep ${SLEEP_TIME}
+export SLEEP_TIME="5"
+
+# Install teleport client
+TELEPORT_EDITION="cloud"
+TELEPORT_DOMAIN=chargepoint.teleport.sh
+TELEPORT_VERSION="$(curl https://$TELEPORT_DOMAIN/v1/webapi/automaticupgrades/channel/stable/cloud/version | sed 's/v//')"
+curl https://cdn.teleport.dev/install-v17.2.1.sh | bash -s ${TELEPORT_VERSION?} ${TELEPORT_EDITION?}
+export SLEEP_TIME="5"
+
+# Install mysql-client
+sudo yum install mysql -y
+export SLEEP_TIME="5"
+
+# Install postgresql-client
+sudo yum install postgresql-server postgresql-contrib -y
+export SLEEP_TIME="5"
+
+# Install maven
+sudo wget http://repos.fedorapeople.org/repos/dchen/apache-maven/epel-apache-maven.repo -O /etc/yum.repos.d/epel-apache-maven.repo
+sudo sed -i s/\$releasever/6/g /etc/yum.repos.d/epel-apache-maven.repo
+sudo yum install -y apache-maven
+export SLEEP_TIME="5"
+
+# Install midnight commander
+sudo yum install mc -y
+export SLEEP_TIME="5"
+
+# Install lynx
+sudo yum install lynx -y
+export SLEEP_TIME="5"
+
+# Install docker and docker-compose
+sudo yum install docker -y
+sudo curl -L https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+export SLEEP_TIME="5"
+
+# Install dbbeaver
+wget https://dbeaver.io/files/dbeaver-ce-latest-stable.x86_64.rpm
+sudo yum install dbeaver-ce-latest-stable.x86_64.rpm -y
+export SLEEP_TIME="5"
+
+# Install kubectl
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+sudo chmod +x kubectl
+sudo mv kubectl /usr/local/bin
+export SLEEP_TIME="5"
+
+# Install terminator
+sudo yum install terminator -y
+export SLEEP_TIME="5"
+
+#psql and pg_dump
+sudo amazon-linux-extras enable postgresql12
+sudo yum install postgresql -y
+export SLEEP_TIME="5"
+
+#wine
+sudo amazon-linux-extras install epel -y
+yum install wine -y
+export SLEEP_TIME="5"
+
+#mysql workbench
+https://dev.mysql.com/get/Downloads/MySQLGUITools/mysql-workbench-community-8.0.42-1.el8.x86_64.rpm
+export SLEEP_TIME="5"
+
+#pg_admin
+sudo rpm -i https://ftp.postgresql.org/pub/pgadmin/pgadmin4/yum/pgadmin4-redhat-repo-2-1.noarch.rpm
+sudo yum install pgadmin3 -y
+export SLEEP_TIME="5"
+
+#tfswitch
+sudo curl -L https://raw.githubusercontent.com/warrensbox/terraform-switcher/master/install.sh | sudo bash
+export SLEEP_TIME="5"
+
+#Install Chrome
+wget https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
+sudo yum install ./google-chrome-stable_current_x86_64.rpm -y
+sudo ln -s /usr/bin/google-chrome-stable /usr/bin/chromium
+export SLEEP_TIME="5"
+
+#pritunel-client
+sudo yum -y install pritunl-client-electron
+export SLEEP_TIME="5"
+
+#sublime
+sudo rpm -v --import https://download.sublimetext.com/sublimehq-rpm-pub.gpg
+sudo yum-config-manager --add-repo https://download.sublimetext.com/rpm/stable/x86_64/sublime-text.repo
+sudo yum install sublime-text -y
+export SLEEP_TIME="5"
+
+#Stoplight Studio
+flatpak install flathub io.stoplight.studio -y
+export SLEEP_TIME="5"
+
+#PHP
+sudo amazon-linux-extras enable php8.0
+sudo yum clean metadata
+sudo yum install -q -y php-cli php-fpm php-opcache php-common
+export SLEEP_TIME="5"
+
+#Python
+sudo yum install -y python3
+export SLEEP_TIME="5"
+
+#Kotlin
+curl -s https://get.sdkman.io | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+sdk install kotlin
+export SLEEP_TIME="5"
+
+#Golang
+sudo yum install -y golang
+export SLEEP_TIME="5"
+
+#NodeJS
+curl -fsSL https://rpm.nodesource.com/setup_20.x | sudo bash -
+sudo dnf install -y nodejs
+#node: /lib64/libm.so.6: version `GLIBC_2.27' not found (required by node)
+export SLEEP_TIME="5"
+
+#Java openjdk
+sudo yum install -y java-17-openjdk
+export SLEEP_TIME="5"
+
+#openssl
+sudo yum install -y openssl openssl-devel
+export SLEEP_TIME="5"
+
+#awscli
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+unzip awscliv2.zip
+sudo ./aws/install
+export SLEEP_TIME="5"
+
+#Android Studio
+sudo yum install -y zlib.i686 ncurses-libs.i686 bzip2-libs.i686
+wget https://dl.google.com/dl/android/studio/ide-zips/2023.1.1.21/android-studio-2023.1.1.21-linux.tar.gz -O android-studio-linux.tar.gz
+sudo tar -xzvf android-studio-linux.tar.gz -C /opt
+sudo chmod -R 755 /opt/android-studio
+#/opt/android-studio/bin/studio.sh &
+export SLEEP_TIME="5"
+
+#Charles Proxy
+wget https://www.charlesproxy.com/assets/release/3.12.3/charles-proxy-3.12.3.tar.gz
+tar xvzf charles-proxy-3.12.3.tar.gz
